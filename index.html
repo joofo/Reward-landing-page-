@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Earn Rewards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #000428, #004e92);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }h1 {
+  animation: fadeIn 2s ease-in-out;
+}
+
+#timer {
+  font-size: 2em;
+  margin: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+#rewardBtn {
+  padding: 15px 30px;
+  font-size: 18px;
+  background-color: #28a745;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+  animation: fadeIn 3s ease-in-out;
+}
+
+#codeBox {
+  display: none;
+  margin-top: 20px;
+  font-size: 24px;
+  background: #222;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.ad-box {
+  margin: 20px auto;
+  width: 300px;
+  height: 250px;
+  background: #ccc;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: bold;
+  animation: fadeIn 2s ease-in-out;
+}
+
+iframe {
+  border: none;
+  border-radius: 10px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+#warningText {
+  color: red;
+  margin-top: 10px;
+  display: none;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Watch the Video to Unlock Your Reward</h1>  <div class="ad-box">Native Ad 1</div>  <div id="video-container" style="max-width:700px; margin:auto;">
+    <iframe
+      id="reward-video"
+      width="100%"
+      height="400"
+      src="https://www.youtube.com/embed/rzvl2hW8hvA?enablejsapi=1"
+      title="Reward Video"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>  <div class="ad-box">Native Ad 2</div>
+  <div class="ad-box">Native Ad 3</div>  <div id="timer">03:00</div><button id="rewardBtn">Click to Unlock</button>
+
+  <div id="warningText">Watch the video for 3 minutes before the code can be revealed.</div>
+  <div id="codeBox">Your Code: <strong>9KX7-WINS</strong></div>  <div class="ad-box">Native Ad 4</div>  <script>
+    let timeLeft = 180;
+    const timerEl = document.getElementById('timer');
+    const rewardBtn = document.getElementById("rewardBtn");
+    const codeBox = document.getElementById("codeBox");
+    const warningText = document.getElementById("warningText");
+
+    let clickCount = 0;
+    const directLink = "https://www.profitableratecpm.com/mm0bgs1fhb?key=02203ef30c691765b47698e0bc1996e1";
+
+    const timerInterval = setInterval(() => {
+      let minutes = Math.floor(timeLeft / 60);
+      let seconds = timeLeft % 60;
+      timerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      if (timeLeft <= 0) clearInterval(timerInterval);
+      else timeLeft--;
+    }, 1000);
+
+    rewardBtn.addEventListener("click", () => {
+      clickCount++;
+
+      if (timeLeft > 0 && clickCount <= 5) {
+        window.open(directLink, '_blank');
+      }
+
+      if (timeLeft <= 0 && clickCount >= 3) {
+        codeBox.style.display = "block";
+        rewardBtn.style.display = "none";
+        warningText.style.display = "none";
+      } else if (clickCount > 5) {
+        warningText.style.display = "block";
+      } else {
+        rewardBtn.textContent = `Click ${3 - clickCount} more times`;
+      }
+    });
+
+    // YouTube Redirection on First Play Only
+    let clicked = false;
+    const iframe = document.getElementById('reward-video');
+    const playerOrigin = "https://www.youtube.com";
+
+    window.addEventListener("message", function (event) {
+      if (event.origin !== playerOrigin) return;
+      if (event.data && typeof event.data === "object" && event.data.event === "onStateChange" && event.data.info === 1) {
+        if (!clicked) {
+          clicked = true;
+          window.location.href = directLink;
+        }
+      }
+    });
+
+    function onYouTubeIframeAPIReady() {
+      new YT.Player('reward-video');
+    }
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+  </script></body>
+</html>
